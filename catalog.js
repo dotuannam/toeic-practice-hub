@@ -325,6 +325,78 @@ window.TOEIC_CATALOG = [
     "tests": null
   },
   {
+    "id": "ybm2026-part5-tests",
+    "title": "YBM 2026 Reading Part 5 (Test 1 – Test 10)",
+    "subtitle": "Bộ 10 đề YBM 2026 (Tests 1–10) • Câu 101–130 (30 câu/đề) • Chống reload & cài chế độ đáp án từng Test",
+    "section": "READING",
+    "parts": [
+      "part5"
+    ],
+    "partBadge": "Part 5",
+    "url": "https://dotuannam.github.io/ybm2026-part5-tests/",
+    "repoUrl": "https://github.com/dotuannam/ybm2026-part5-tests",
+    "dataJsUrl": "https://dotuannam.github.io/ybm2026-part5-tests/data.js",
+    "sheetName": "YBM2026_Part 5_Tests 1-10_30Qs",
+    "sheetGid": 961030069,
+    "questionRange": "101–130",
+    "questionsPerTest": 30,
+    "testCount": 10,
+    "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
+    "configKey": "ybm2026_part5_unlocked_tests",
+    "tests": [
+      {
+        "id": "test1",
+        "title": "Test 1",
+        "adminTitle": "Test 1 (YBM 2026 - Test 1)"
+      },
+      {
+        "id": "test2",
+        "title": "Test 2",
+        "adminTitle": "Test 2 (YBM 2026 - Test 2)"
+      },
+      {
+        "id": "test3",
+        "title": "Test 3",
+        "adminTitle": "Test 3 (YBM 2026 - Test 3)"
+      },
+      {
+        "id": "test4",
+        "title": "Test 4",
+        "adminTitle": "Test 4 (YBM 2026 - Test 4)"
+      },
+      {
+        "id": "test5",
+        "title": "Test 5",
+        "adminTitle": "Test 5 (YBM 2026 - Test 5)"
+      },
+      {
+        "id": "test6",
+        "title": "Test 6",
+        "adminTitle": "Test 6 (YBM 2026 - Test 6)"
+      },
+      {
+        "id": "test7",
+        "title": "Test 7",
+        "adminTitle": "Test 7 (YBM 2026 - Test 7)"
+      },
+      {
+        "id": "test8",
+        "title": "Test 8",
+        "adminTitle": "Test 8 (YBM 2026 - Test 8)"
+      },
+      {
+        "id": "test9",
+        "title": "Test 9",
+        "adminTitle": "Test 9 (YBM 2026 - Test 9)"
+      },
+      {
+        "id": "test10",
+        "title": "Test 10",
+        "adminTitle": "Test 10 (YBM 2026 - Test 10)"
+      }
+    ]
+  },
+  {
     "id": "toeic-part6-practice",
     "title": "TOEIC PART 6 PRACTICE — ETS 2026 (Test 1 – Test 5)",
     "subtitle": "Bộ 5 đề ETS 2026 (Tests 3, 4, 5, 9, 10) • Câu 131–146 (16 câu/đề) • Chống reload & tự lưu nháp",
