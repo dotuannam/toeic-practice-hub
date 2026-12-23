@@ -444,6 +444,78 @@ window.TOEIC_CATALOG = [
     ]
   },
   {
+    "id": "ybm2026-part6-tests",
+    "title": "YBM 2026 Reading Part 6 (Test 1 – Test 10)",
+    "subtitle": "Bộ 10 đề YBM 2026 (Tests 1–10) • 4 đoạn văn/đề • Câu 131–146 (16 câu/đề) • Chống reload & cài chế độ đáp án từng Test",
+    "section": "READING",
+    "parts": [
+      "part6"
+    ],
+    "partBadge": "Part 6",
+    "url": "https://dotuannam.github.io/ybm2026-part6-tests/",
+    "repoUrl": "https://github.com/dotuannam/ybm2026-part6-tests",
+    "dataJsUrl": "https://dotuannam.github.io/ybm2026-part6-tests/data.js",
+    "sheetName": "YBM2026_Part 6_Tests 1-10_16Qs",
+    "sheetGid": 272799361,
+    "questionRange": "131–146",
+    "questionsPerTest": 16,
+    "testCount": 10,
+    "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
+    "configKey": "ybm2026_part6_unlocked_tests",
+    "tests": [
+      {
+        "id": "test1",
+        "title": "Test 1",
+        "adminTitle": "Test 1 (YBM 2026 - Test 1)"
+      },
+      {
+        "id": "test2",
+        "title": "Test 2",
+        "adminTitle": "Test 2 (YBM 2026 - Test 2)"
+      },
+      {
+        "id": "test3",
+        "title": "Test 3",
+        "adminTitle": "Test 3 (YBM 2026 - Test 3)"
+      },
+      {
+        "id": "test4",
+        "title": "Test 4",
+        "adminTitle": "Test 4 (YBM 2026 - Test 4)"
+      },
+      {
+        "id": "test5",
+        "title": "Test 5",
+        "adminTitle": "Test 5 (YBM 2026 - Test 5)"
+      },
+      {
+        "id": "test6",
+        "title": "Test 6",
+        "adminTitle": "Test 6 (YBM 2026 - Test 6)"
+      },
+      {
+        "id": "test7",
+        "title": "Test 7",
+        "adminTitle": "Test 7 (YBM 2026 - Test 7)"
+      },
+      {
+        "id": "test8",
+        "title": "Test 8",
+        "adminTitle": "Test 8 (YBM 2026 - Test 8)"
+      },
+      {
+        "id": "test9",
+        "title": "Test 9",
+        "adminTitle": "Test 9 (YBM 2026 - Test 9)"
+      },
+      {
+        "id": "test10",
+        "title": "Test 10",
+        "adminTitle": "Test 10 (YBM 2026 - Test 10)"
+      }
+    ]
+  },
+  {
     "id": "toeic-part7-minitest",
     "title": "Mini Test Reading Part 7 Đơn (29 Câu)",
     "subtitle": "Đọc hiểu 10 đoạn văn đơn • Câu 147–175 (29 câu)",
