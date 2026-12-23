@@ -535,6 +535,78 @@ window.TOEIC_CATALOG = [
     "gradingMode": "Hiện đáp án đúng sau nộp",
     "configKey": null,
     "tests": null
+  },
+  {
+    "id": "ybm2026-part7-tests",
+    "title": "YBM 2026 Reading Part 7 (Test 1 – Test 10)",
+    "subtitle": "Bộ 10 đề YBM 2026 (Tests 1–10) • Tách lọc & nộp riêng Đoạn Đơn (29) / Đôi (10) / Ba (15) • Văn bản + Ảnh bảng biểu gốc",
+    "section": "READING",
+    "parts": [
+      "part7"
+    ],
+    "partBadge": "Part 7",
+    "url": "https://dotuannam.github.io/ybm2026-part7-tests/",
+    "repoUrl": "https://github.com/dotuannam/ybm2026-part7-tests",
+    "dataJsUrl": "https://dotuannam.github.io/ybm2026-part7-tests/data.js",
+    "sheetName": "YBM2026_Part 7_Tests 1-10_54Qs",
+    "sheetGid": 1872835653,
+    "questionRange": "147–200",
+    "questionsPerTest": 54,
+    "testCount": 10,
+    "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
+    "configKey": "ybm2026_part7_unlocked_tests",
+    "tests": [
+      {
+        "id": "test1",
+        "title": "Test 1",
+        "adminTitle": "Test 1 (YBM 2026 - Test 1)"
+      },
+      {
+        "id": "test2",
+        "title": "Test 2",
+        "adminTitle": "Test 2 (YBM 2026 - Test 2)"
+      },
+      {
+        "id": "test3",
+        "title": "Test 3",
+        "adminTitle": "Test 3 (YBM 2026 - Test 3)"
+      },
+      {
+        "id": "test4",
+        "title": "Test 4",
+        "adminTitle": "Test 4 (YBM 2026 - Test 4)"
+      },
+      {
+        "id": "test5",
+        "title": "Test 5",
+        "adminTitle": "Test 5 (YBM 2026 - Test 5)"
+      },
+      {
+        "id": "test6",
+        "title": "Test 6",
+        "adminTitle": "Test 6 (YBM 2026 - Test 6)"
+      },
+      {
+        "id": "test7",
+        "title": "Test 7",
+        "adminTitle": "Test 7 (YBM 2026 - Test 7)"
+      },
+      {
+        "id": "test8",
+        "title": "Test 8",
+        "adminTitle": "Test 8 (YBM 2026 - Test 8)"
+      },
+      {
+        "id": "test9",
+        "title": "Test 9",
+        "adminTitle": "Test 9 (YBM 2026 - Test 9)"
+      },
+      {
+        "id": "test10",
+        "title": "Test 10",
+        "adminTitle": "Test 10 (YBM 2026 - Test 10)"
+      }
+    ]
   }
 ];
 // @AUTO-CATALOG-END
