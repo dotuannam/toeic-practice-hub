@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC PRACTICE HUB — Super Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="review-mode.css" />
+</head>
+<body>
+  <!-- FULL-PAGE SUPER ADMIN GATE (Entire portal locked on entry) -->
+  <div id="superLockScreen" class="super-lock-screen">
+    <div class="super-lock-card">
+      <div class="super-lock-badge">SUPER ADMIN PORTAL • TOEIC SYSTEM</div>
+      <h1>TOEIC PRACTICE HUB</h1>
+      <p class="super-lock-sub">
+        Cổng tổng hợp toàn bộ các phần thi <strong>TOEIC Listening (Part 1–4) &amp; Reading (Part 5–7)</strong> và điều hành quản trị toàn quyền. Vui lòng nhập mật khẩu Super Admin để truy cập.
+      </p>
+
+      <form id="superLoginForm" class="super-login-form">
+        <label for="superPasscodeInput">Mật khẩu Super Admin <span class="required">*</span></label>
+        <div class="pass-input-wrap">
+          <input
+            id="superPasscodeInput"
+            type="password"
+            placeholder="Nhập mật khẩu Super Admin..."
+            autocomplete="current-password"
+            required
+          />
+          <button id="togglePassVisibilityBtn" type="button" class="pass-eye-btn" title="Hiện / Ẩn mật khẩu">
+            👁️
+          </button>
+        </div>
+        <p id="superLoginError" class="error-text hidden"></p>
+        <button id="superLoginBtn" type="submit" class="btn btn-primary btn-full btn-lg">
+          🔓 Mở khóa TOEIC PRACTICE HUB
+        </button>
+      </form>
+
+      <details class="lock-sync-details">
+        <summary>Cấu hình kết nối máy chủ Google Apps Script</summary>
+        <div class="lock-sync-body">
+          <input
+            id="lockAppsScriptUrlInput"
+            type="url"
+            placeholder="https://script.google.com/macros/s/.../exec"
+          />
+          <button id="lockSaveUrlBtn" type="button" class="btn btn-secondary btn-sm">Lưu URL</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- UNLOCKED MASTER HUB WORKSPACE -->
+  <div id="hubWorkspace" class="hub-workspace hidden">
+    <header class="hub-header">
+      <div class="hub-header-inner">
+        <div class="hub-brand">
+          <div class="hub-brand-row">
+            <span class="hub-crown">👑</span>
+            <div>
+              <div class="hub-brand-title">TOEIC PRACTICE HUB</div>
+              <div class="hub-brand-sub">Cổng Tổng hợp Part 1 – Part 7 &amp; Quản trị Toàn quyền (Super Admin)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hub-header-actions">
+          <a
+            id="openMasterSheetLink"
+            href="https://docs.google.com/spreadsheets/d/1XXzjtG_wcGkewVJnswNJz_WLQqipMdx0dIQKAyr1S1c/edit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-sm"
+          >
+            📑 Mở Google Sheet gốc
+          </a>
+          <button id="hubRefreshAllBtn" type="button" class="btn btn-secondary btn-sm">
+            ↻ Đồng bộ dữ liệu
+          </button>
+          <button id="hubLockBtn" type="button" class="btn btn-danger-outline btn-sm">
+            🔒 Khóa Hub
+          </button>
+        </div>
+      </div>
+
+      <div class="hub-nav-bar">
+        <div class="hub-nav-inner" role="tablist" aria-label="Chế độ điều hành Hub">
+          <button id="navPartsBtn" type="button" class="hub-nav-btn active" data-view="parts">
+            🎯 Các Phần Bài Thi TOEIC (Part 1–7)
+          </button>
+          <button id="navScoresBtn" type="button" class="hub-nav-btn" data-view="scores">
+            📊 Bảng Điểm Tổng Hợp
+          </button>
+          <button id="navControlsBtn" type="button" class="hub-nav-btn" data-view="controls">
+            🔓 Mở Khóa Đề &amp; 📧 Email
+          </button>
+          <button id="navReviewBtn" type="button" class="hub-nav-btn" data-view="review">
+            🖍️ Sửa Bài &amp; Highlight 5 Màu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="hub-container">
+      <div id="hubToast" class="hub-toast hidden"></div>
+
+      <!-- VIEW 1: TOEIC PARTS 1-7 & WEBPAGE LAUNCHPAD -->
+      <section id="viewParts" class="hub-view">
+        <!-- Global KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng trang bài tập</div>
+            <div id="kpiTotalApps" class="kpi-value">0</div>
+            <div class="kpi-sub">Đã kết nối vào Hub</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng số Đề thi (Tests)</div>
+            <div id="kpiTotalTests" class="kpi-value">0</div>
+            <div class="kpi-sub">Trải dài từ Part 1 đến Part 7</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Tổng lượt nộp toàn hệ thống</div>
+            <div id="kpiTotalSubmissions" class="kpi-value">0</div>
+            <div id="kpiUniqueStudents" class="kpi-sub">0 học viên</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Thông báo Email</div>
+            <div id="kpiEmailActive" class="kpi-value">—</div>
+            <div id="kpiOwnerEmail" class="kpi-sub">Google Sheets Cloud</div>
+          </div>
+        </div>
+
+        <!-- 7 Official TOEIC Parts Launchpad -->
+        <div class="section-block">
+          <div class="section-block-header">
+            <div>
+              <h2>Cấu trúc Bài thi TOEIC (Bấm vào từng phần để mở Webpage tương ứng)</h2>
+              <p class="muted">
+                Bấm trực tiếp vào tên đề trên từng thẻ Part để mở ngay trang web làm bài ở tab mới, hoặc bấm vào thẻ Part để lọc danh sách quản trị chi tiết bên dưới.
+              </p>
+            </div>
+            <button id="openAddAppModalBtn" type="button" class="btn btn-primary">
+              + Thêm Webpage mới vào Hub
+            </button>
+          </div>
+
+          <div class="toeic-section-group">
+            <div class="toeic-section-label listening-label">🎧 LISTENING SECTION (PART 1 – PART 4 • CÂU 1–100)</div>
+            <div id="listeningPartsGrid" class="parts-grid"></div>
+          </div>
+
+          <div class="toeic-section-group">
+            <div class="toeic-section-label reading-label">📖 READING SECTION (PART 5 – PART 7 • CÂU 101–200)</div>
+            <div id="readingPartsGrid" class="parts-grid parts-grid-3"></div>
+          </div>
+        </div>
+
+        <!-- Detailed Webpages Filter & Cards -->
+        <div id="appsCatalogSection" class="section-block">
+          <div class="section-block-header">
+            <div>
+              <h2>Danh sách Tất cả Webpage Đã Tạo</h2>
+              <p id="activePartFilterLabel" class="muted">Đang hiển thị tất cả các phần thi TOEIC (Part 1 – Part 7)</p>
+            </div>
+            <div class="catalog-filter-controls">
+              <div id="partFilterPills" class="part-filter-pills"></div>
+              <input
+                id="catalogSearchInput"
+                type="search"
+                class="search-input"
+                placeholder="Tìm trang theo tên, nguồn ETS, câu hỏi..."
+              />
+            </div>
+          </div>
+
+          <div id="hubAppsGrid" class="apps-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: UNIFIED & PER-PAGE SCOREBOARD -->
+      <section id="viewScores" class="hub-view hidden">
+        <div class="panel-card">
+          <div class="section-block-header">
+            <div>
+              <h2>📊 Bảng Điểm Hợp Nhất Toàn Hệ Thống</h2>
+              <p class="muted">Theo dõi điểm số, tỉ lệ đúng và thời lượng làm bài của học viên trên tất cả các Webpage từ một nơi duy nhất.</p>
+            </div>
+            <div class="header-btn-group">
+              <button id="scoresRefreshBtn" type="button" class="btn btn-secondary">↻ Làm mới điểm</button>
+              <button id="hubExportCsvBtn" type="button" class="btn btn-primary">📥 Xuất CSV (theo bộ lọc)</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-compact">
+            <div class="kpi-card">
+              <div class="kpi-label">Lượt nộp (đang lọc)</div>
+              <div id="scoreStatCount" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Số học viên</div>
+              <div id="scoreStatStudents" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Tỉ lệ đúng trung bình</div>
+              <div id="scoreStatAvgPct" class="kpi-value">0%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Tỉ lệ cao nhất</div>
+              <div id="scoreStatMaxPct" class="kpi-value">0%</div>
+            </div>
+          </div>
+
+          <div class="scores-toolbar">
+            <select id="scoresPartFilter" class="filter-select">
+              <option value="ALL">Tất cả Phần (Part 1 – Part 7)</option>
+              <option value="part1">Part 1 — Photographs</option>
+              <option value="part2">Part 2 — Question-Response</option>
+              <option value="part3">Part 3 — Conversations</option>
+              <option value="part4">Part 4 — Talks</option>
+              <option value="part5">Part 5 — Incomplete Sentences</option>
+              <option value="part6">Part 6 — Text Completion</option>
+              <option value="part7">Part 7 — Reading Comprehension</option>
+            </select>
+
+            <select id="scoresAppFilter" class="filter-select">
+              <option value="ALL">Tất cả Webpage bài tập</option>
+            </select>
+
+            <select id="scoresTestFilter" class="filter-select">
+              <option value="ALL">Tất cả Bài Test</option>
+            </select>
+
+            <input
+              id="scoresSearchInput"
+              type="search"
+              class="search-input"
+              placeholder="Tìm theo họ tên học viên..."
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Phần</th>
+                  <th>Trang bài tập</th>
+                  <th>Bài Test</th>
+                  <th>Họ và tên</th>
+                  <th>Điểm</th>
+                  <th>Tỉ lệ</th>
+                  <th>Thời lượng</th>
+                  <th>Thời gian nộp</th>
+                  <th>Sheet</th>
+                </tr>
+              </thead>
+              <tbody id="hubScoresTableBody">
+                <tr>
+                  <td colspan="10" class="empty-cell">Đang tải dữ liệu...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: REMOTE SEQUENTIAL TEST UNLOCKER & GLOBAL EMAIL CENTER -->
+      <section id="viewControls" class="hub-view hidden">
+        <div class="panel-card">
+          <div class="section-block-header">
+            <div>
+              <h2>🔓 Quản Lý Mở Khóa Đề Thi Tuần Tự Từ Xa</h2>
+              <p class="muted">
+                Điều khiển mở/khóa đề từ xa cho tất cả các bộ nhiều đề (Part 3–4 ETS, Part 5 ETS, Part 6 ETS, ...). Thay đổi có hiệu lực ngay lập tức trên máy toàn bộ học viên.
+              </p>
+            </div>
+          </div>
+          <div id="hubUnlockCardsContainer" class="hub-unlock-stack"></div>
+        </div>
+
+        <div class="panel-card" style="margin-top: 22px;">
+          <div class="section-block-header">
+            <div>
+              <h2>📧 Trung Tâm Thông Báo Email Khi Học Viên Nộp Bài</h2>
+              <p class="muted">
+                Tùy chỉnh bật/tắt email thông báo (gồm họ tên, tổng điểm, chi tiết đúng/sai từng câu, thời lượng làm bài) cho từng trang riêng biệt hoặc đồng loạt toàn hệ thống.
+              </p>
+            </div>
+          </div>
+
+          <div class="bulk-email-bar">
+            <div class="bulk-email-left">
+              <strong>Thao tác đồng loạt cho tất cả trang:</strong>
+              <input
+                id="bulkEmailRecipientInput"
+                type="email"
+                class="search-input"
+                placeholder="Để trống = dùng Email chủ Google Sheet"
+              />
+            </div>
+            <div class="bulk-email-actions">
+              <button id="bulkEnableAllEmailBtn" type="button" class="btn btn-primary btn-sm">
+                ✅ Bật Email tất cả trang
+              </button>
+              <button id="bulkDisableAllEmailBtn" type="button" class="btn btn-outline btn-sm">
+                🔕 Tắt Email tất cả trang
+              </button>
+              <button id="bulkApplyRecipientBtn" type="button" class="btn btn-secondary btn-sm">
+                💾 Áp dụng Email nhận cho tất cả
+              </button>
+            </div>
+          </div>
+          <p id="bulkEmailStatusMsg" class="muted" style="margin-bottom: 14px;"></p>
+
+          <div id="hubEmailCardsContainer" class="hub-email-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: UNIVERSAL TEACHER REVIEW & 5-COLOR HIGHLIGHTER -->
+      <section id="viewReview" class="hub-view hidden">
+        <div class="panel-card review-host-card">
+          <div class="hub-review-picker-bar">
+            <div class="hub-review-picker-left">
+              <label for="hubReviewAppSelect"><strong>📖 Chọn Webpage để Sửa bài &amp; Highlight:</strong></label>
+              <select id="hubReviewAppSelect" class="filter-select"></select>
+            </div>
+            <div class="hub-review-picker-right">
+              <a id="hubReviewOpenLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                ↗ Mở trang gốc ở tab mới
+              </a>
+            </div>
+          </div>
+
+          <div id="hubReviewStatus" class="muted" style="margin-bottom: 10px;"></div>
+          <div id="hubReviewMount" class="admin-review-pane"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CUSTOM WEBPAGE IN HUB -->
+  <div id="addAppModal" class="modal-overlay hidden">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header-row">
+        <h2 id="addAppModalTitle">Thêm Webpage TOEIC mới vào Hub</h2>
+        <button id="closeAddAppModalBtn" type="button" class="btn btn-outline btn-sm">✕ Đóng</button>
+      </div>
+      <p class="muted" style="margin-bottom: 14px;">
+        Thông tin trang mới sẽ được lưu đồng bộ trực tiếp lên tab <code>_AppConfig</code> của Google Sheets (và hiển thị ngay trong danh mục các Part, Bảng điểm, Email &amp; Chế độ Sửa bài).
+      </p>
+
+      <form id="addAppForm" class="modal-grid-form">
+        <input id="customAppEditId" type="hidden" />
+        <div class="form-field form-field-full">
+          <label for="customAppTitle">Tên hiển thị của Webpage <span class="required">*</span></label>
+          <input id="customAppTitle" type="text" placeholder="Ví dụ: ETS 2026 Reading Part 7 (Test 1 – Test 5)" required />
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="customAppSubtitle">Mô tả ngắn</label>
+          <input id="customAppSubtitle" type="text" placeholder="Ví dụ: Bộ 5 đề đọc hiểu • Câu 147–200" />
+        </div>
+
+        <div class="form-field form-field-full">
+          <label>Thuộc Phần thi TOEIC nào? <span class="required">*</span></label>
+          <div id="customAppPartsCheckboxes" class="parts-checkbox-row">
+            <label><input type="checkbox" name="customPart" value="part1" /> Part 1</label>
+            <label><input type="checkbox" name="customPart" value="part2" /> Part 2</label>
+            <label><input type="checkbox" name="customPart" value="part3" /> Part 3</label>
+            <label><input type="checkbox" name="customPart" value="part4" /> Part 4</label>
+            <label><input type="checkbox" name="customPart" value="part5" /> Part 5</label>
+            <label><input type="checkbox" name="customPart" value="part6" /> Part 6</label>
+            <label><input type="checkbox" name="customPart" value="part7" /> Part 7</label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="customAppUrl">Đường dẫn Webpage (GitHub Pages URL) <span class="required">*</span></label>
+          <input id="customAppUrl" type="url" placeholder="https://dotuannam.github.io/ten-repo/" required />
+        </div>
+
+        <div class="form-field">
+          <label for="customAppSheetName">Tên Tab Google Sheet lưu điểm <span class="required">*</span></label>
+          <input id="customAppSheetName" type="text" placeholder="Ví dụ: ETS2026_Part 7_Tests 1-5" required />
+        </div>
+
+        <div class="form-field">
+          <label for="customAppRange">Phạm vi câu hỏi</label>
+          <input id="customAppRange" type="text" placeholder="Ví dụ: 147–200" />
+        </div>
+
+        <div class="form-field">
+          <label for="customAppQCount">Số câu / đề</label>
+          <input id="customAppQCount" type="number" min="1" max="200" value="30" />
+        </div>
+
+        <div class="form-field">
+          <label for="customAppTestCount">Số lượng đề (Tests)</label>
+          <input id="customAppTestCount" type="number" min="1" max="30" value="1" />
+        </div>
+
+        <div class="form-field">
+          <label for="customAppConfigKey">CONFIG_KEY mở khóa đề (nếu có nhiều đề)</label>
+          <input id="customAppConfigKey" type="text" placeholder="Để trống nếu chỉ có 1 đề" />
+        </div>
+
+        <p id="customAppFormError" class="error-text form-field-full hidden"></p>
+
+        <div class="form-actions form-field-full">
+          <button type="submit" class="btn btn-primary">💾 Lưu vào TOEIC PRACTICE HUB</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="catalog.js"></script>
+  <script src="hub-review.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
