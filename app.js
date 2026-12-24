@@ -21,6 +21,7 @@
   let customCatalog = [];
   let sheetsData = {};
   let unlockedConfigs = {};
+  let gradingConfigs = {};
   let ownerEmail = "";
 
   // UI Filter State
@@ -83,8 +84,13 @@
   const scoresSearchInput = document.getElementById("scoresSearchInput");
   const hubScoresTableBody = document.getElementById("hubScoresTableBody");
 
-  // View 3 DOM (Unlock & Email)
+  // View 3 DOM (Unlock, Grading & Email)
   const hubUnlockCardsContainer = document.getElementById("hubUnlockCardsContainer");
+  const gradingPartFilter = document.getElementById("gradingPartFilter");
+  const gradingSearchInput = document.getElementById("gradingSearchInput");
+  const globalGradingModeSelect = document.getElementById("globalGradingModeSelect");
+  const applyGlobalGradingBtn = document.getElementById("applyGlobalGradingBtn");
+  const hubGradingCardsContainer = document.getElementById("hubGradingCardsContainer");
   const bulkEmailRecipientInput = document.getElementById("bulkEmailRecipientInput");
   const bulkEnableAllEmailBtn = document.getElementById("bulkEnableAllEmailBtn");
   const bulkDisableAllEmailBtn = document.getElementById("bulkDisableAllEmailBtn");
@@ -231,6 +237,7 @@
         superLockScreen.classList.add("hidden");
         hubWorkspace.classList.remove("hidden");
         renderAllViews();
+        fetchAllGradingConfigs();
       } else {
         superLoginError.textContent =
           "Mật khẩu không hợp lệ hoặc không có quyền Super Admin (mật khẩu trang con không thể mở Hub này).";
@@ -251,6 +258,7 @@
     customCatalog = [];
     sheetsData = {};
     unlockedConfigs = {};
+    gradingConfigs = {};
     ownerEmail = "";
 
     listeningPartsGrid.innerHTML = "";
@@ -258,6 +266,7 @@
     hubAppsGrid.innerHTML = "";
     hubScoresTableBody.innerHTML = "";
     hubUnlockCardsContainer.innerHTML = "";
+    if (hubGradingCardsContainer) hubGradingCardsContainer.innerHTML = "";
     hubEmailCardsContainer.innerHTML = "";
     if (window.ToeicHubReview) window.ToeicHubReview.wipeOnLock();
 
@@ -280,6 +289,7 @@
       if (data && data.status === "ok" && data.superAdmin) {
         applyHubOverviewData(data);
         renderAllViews(true);
+        await fetchAllGradingConfigs();
         if (!silentToast) showToast("✓ Đã đồng bộ dữ liệu mới nhất từ Google Sheets!");
       } else if (data && data.status === "unauthorized") {
         lockHubImmediately();
@@ -354,6 +364,7 @@
     populateScoreFilters();
     renderUnifiedScoreboard();
     renderRemoteUnlockManagers();
+    renderGradingControlCenter();
     renderEmailControlCenter();
     populateReviewAppSelector(preserveReviewState);
   }
@@ -534,7 +545,7 @@
 
           <div class="app-meta-list">
             <span><strong>Câu hỏi:</strong> ${escapeHtml(app.questionRange || "—")} (${app.questionsPerTest || "—"} câu/đề)</span>
-            <span><strong>Chế độ chấm:</strong> ${escapeHtml(app.gradingMode || "Chuẩn")}</span>
+            <span><strong>Chế độ chấm:</strong> ${escapeHtml(getAppGradingSummary(app))}</span>
             <span><strong>Sheet:</strong> <code>${escapeHtml(app.sheetName)}</code></span>
           </div>
         </div>
@@ -595,11 +606,13 @@
       const ctrlBtn = document.createElement("button");
       ctrlBtn.type = "button";
       ctrlBtn.className = "btn btn-outline btn-sm";
-      ctrlBtn.textContent = app.configKey ? "🔓 Mở khóa / 📧 Email" : "📧 Cấu hình Email";
+      ctrlBtn.textContent = "🎯 Đúng/Sai";
       ctrlBtn.addEventListener("click", () => {
         switchView("controls");
         const targetEl =
-          document.getElementById(`unlock-box-${app.id}`) || document.getElementById(`email-card-${app.id}`);
+          document.getElementById(`grading-box-${app.id}`) ||
+          document.getElementById(`unlock-box-${app.id}`) ||
+          document.getElementById(`email-card-${app.id}`);
         if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
       });
       actions.appendChild(ctrlBtn);
@@ -972,7 +985,258 @@
     });
   }
 
-  // ---------- View 3B: Global & Per-Webpage Email Notification Center ----------
+  // ---------- View 3B: Centralized Per-Page & Per-Test Grading Mode Controller ----------
+  const GRADING_MODE_META = {
+    show_answers: {
+      label: "👁️ Hiện đáp án đúng",
+      short: "Hiện đáp án",
+      pillClass: "is-show"
+    },
+    right_wrong_only: {
+      label: "✓/✗ Chỉ báo Đúng/Sai (Ẩn đáp án)",
+      short: "Chỉ Đúng/Sai",
+      pillClass: "is-rw"
+    },
+    score_only: {
+      label: "🔢 Chỉ hiện tổng điểm",
+      short: "Chỉ tổng điểm",
+      pillClass: "is-score"
+    }
+  };
+
+  function getTestsForGradingApp(app) {
+    if (Number(app.testCount || 1) > 1) {
+      return getTestsListForMultiApp(app);
+    }
+    return [{ id: "default", title: "Đề mặc định", adminTitle: app.title }];
+  }
+
+  function getEffectiveGradingMode(app, testId) {
+    const map = app.gradingConfigKey ? gradingConfigs[app.gradingConfigKey] : null;
+    let val = map && typeof map === "object" ? map[testId] : null;
+    if (!val && testId === "test1" && map) val = map.default;
+    if (!val && testId === "default" && map) val = map.test1;
+    if (val && GRADING_MODE_META[val]) return val;
+    const def = app.defaultGradingMode || "show_answers";
+    return GRADING_MODE_META[def] ? def : "show_answers";
+  }
+
+  function getAppGradingSummary(app) {
+    if (!app.gradingConfigKey) return app.gradingMode || "Chuẩn";
+    const tests = getTestsForGradingApp(app);
+    const modes = new Set(tests.map((t) => getEffectiveGradingMode(app, t.id)));
+    if (modes.size === 1) {
+      const m = Array.from(modes)[0];
+      return GRADING_MODE_META[m].short;
+    }
+    return `Tùy chỉnh (${modes.size} kiểu across ${tests.length} đề)`;
+  }
+
+  async function fetchAllGradingConfigs() {
+    if (!superUnlocked) return;
+    const baseUrl = getAppsScriptUrl();
+    if (!baseUrl) return;
+    const apps = getMergedCatalog().filter((a) => Boolean(a.gradingConfigKey));
+    const sep = baseUrl.includes("?") ? "&" : "?";
+    await Promise.all(
+      apps.map(async (app) => {
+        try {
+          const res = await fetch(
+            `${baseUrl}${sep}action=getConfig&key=${encodeURIComponent(app.gradingConfigKey)}&_t=${Date.now()}`
+          );
+          const data = await res.json().catch(() => null);
+          if (data && data.status === "ok" && data.value && typeof data.value === "object") {
+            gradingConfigs[app.gradingConfigKey] = { ...data.value };
+          }
+        } catch {
+          // Keep existing cached config on offline/error
+        }
+      })
+    );
+    renderGradingControlCenter();
+    renderAppsCatalogGrid();
+  }
+
+  async function saveRemoteGradingConfig(app, nextMap, toastLabel) {
+    if (!superUnlocked || !superSessionPasscode || !app.gradingConfigKey) return false;
+    gradingConfigs[app.gradingConfigKey] = { ...nextMap };
+    renderGradingControlCenter();
+    renderAppsCatalogGrid();
+
+    const baseUrl = getAppsScriptUrl();
+    try {
+      const res = await fetch(baseUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "setConfig",
+          passcode: superSessionPasscode,
+          key: app.gradingConfigKey,
+          value: nextMap
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (data && data.status === "ok") {
+        if (toastLabel) showToast(`✓ ${toastLabel}`);
+        return true;
+      }
+      if (data && data.status === "unauthorized") {
+        lockHubImmediately();
+        return false;
+      }
+    } catch {
+      showToast(`⚠ Lỗi kết nối khi lưu chế độ Đúng/Sai cho "${app.title}".`);
+    }
+    return false;
+  }
+
+  function renderGradingControlCenter() {
+    if (!hubGradingCardsContainer) return;
+    const partVal = gradingPartFilter ? gradingPartFilter.value : "ALL";
+    const q = gradingSearchInput ? gradingSearchInput.value.trim().toLowerCase() : "";
+
+    const apps = getMergedCatalog().filter((app) => {
+      if (!app.gradingConfigKey) return false;
+      if (partVal === "LISTENING" && app.section !== "LISTENING") return false;
+      if (partVal === "READING" && app.section !== "READING") return false;
+      if (partVal.startsWith("part") && (!Array.isArray(app.parts) || !app.parts.includes(partVal))) return false;
+      if (q) {
+        const hay = `${app.title} ${app.subtitle || ""} ${app.partBadge || ""} ${app.sheetName || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    hubGradingCardsContainer.innerHTML = "";
+    if (!apps.length) {
+      hubGradingCardsContainer.innerHTML = `<p class="muted">Không tìm thấy trang bài tập nào khớp bộ lọc.</p>`;
+      return;
+    }
+
+    apps.forEach((app) => {
+      const tests = getTestsForGradingApp(app);
+      const isListening = app.section === "LISTENING";
+      const box = document.createElement("div");
+      box.className = "hub-grading-box";
+      box.id = `grading-box-${app.id}`;
+
+      const top = document.createElement("div");
+      top.className = "hub-grading-top";
+      top.innerHTML = `
+        <div>
+          <span class="app-part-tag ${isListening ? "is-listening" : "is-reading"}">${escapeHtml(app.partBadge || "")}</span>
+          <h3>${escapeHtml(app.title)}</h3>
+          <p class="muted">Khóa: <code>${escapeHtml(app.gradingConfigKey)}</code> • Hiện tại: <strong>${escapeHtml(getAppGradingSummary(app))}</strong></p>
+        </div>
+      `;
+
+      if (tests.length > 1) {
+        const pageBulk = document.createElement("div");
+        pageBulk.className = "hub-grading-page-bulk";
+        const sel = document.createElement("select");
+        sel.className = "filter-select";
+        Object.keys(GRADING_MODE_META).forEach((mKey) => {
+          const o = document.createElement("option");
+          o.value = mKey;
+          o.textContent = GRADING_MODE_META[mKey].label;
+          sel.appendChild(o);
+        });
+        sel.value = getEffectiveGradingMode(app, tests[0].id);
+
+        const applyBtn = document.createElement("button");
+        applyBtn.type = "button";
+        applyBtn.className = "btn btn-secondary btn-sm";
+        applyBtn.textContent = `Áp dụng cả ${tests.length} đề`;
+        applyBtn.addEventListener("click", () => {
+          const chosen = sel.value;
+          const nextMap = {};
+          tests.forEach((t) => {
+            nextMap[t.id] = chosen;
+          });
+          saveRemoteGradingConfig(app, nextMap, `Đã đặt cả ${tests.length} đề của "${app.title}" sang "${GRADING_MODE_META[chosen].short}"!`);
+        });
+
+        pageBulk.appendChild(sel);
+        pageBulk.appendChild(applyBtn);
+        top.appendChild(pageBulk);
+      }
+
+      box.appendChild(top);
+
+      const grid = document.createElement("div");
+      grid.className = "hub-grading-grid";
+
+      tests.forEach((t) => {
+        const curMode = getEffectiveGradingMode(app, t.id);
+        const meta = GRADING_MODE_META[curMode];
+        const tile = document.createElement("div");
+        tile.className = "hub-grading-tile";
+        tile.innerHTML = `
+          <div class="hub-grading-tile-head">
+            <strong>${escapeHtml(t.adminTitle || t.title)}</strong>
+            <span class="grading-mode-pill ${meta.pillClass}">${escapeHtml(meta.short)}</span>
+          </div>
+        `;
+
+        const select = document.createElement("select");
+        select.className = "hub-grading-select";
+        Object.keys(GRADING_MODE_META).forEach((mKey) => {
+          const opt = document.createElement("option");
+          opt.value = mKey;
+          opt.textContent = GRADING_MODE_META[mKey].label;
+          select.appendChild(opt);
+        });
+        select.value = curMode;
+        select.addEventListener("change", () => {
+          const nextMap = {};
+          tests.forEach((item) => {
+            nextMap[item.id] = item.id === t.id ? select.value : getEffectiveGradingMode(app, item.id);
+          });
+          saveRemoteGradingConfig(
+            app,
+            nextMap,
+            `Đã đặt "${t.adminTitle || t.title}" (${app.title}) → ${GRADING_MODE_META[select.value].short}`
+          );
+        });
+
+        tile.appendChild(select);
+        grid.appendChild(tile);
+      });
+
+      box.appendChild(grid);
+      hubGradingCardsContainer.appendChild(box);
+    });
+  }
+
+  if (gradingPartFilter) gradingPartFilter.addEventListener("change", renderGradingControlCenter);
+  if (gradingSearchInput) gradingSearchInput.addEventListener("input", renderGradingControlCenter);
+  if (applyGlobalGradingBtn) {
+    applyGlobalGradingBtn.addEventListener("click", async () => {
+      if (!superUnlocked || !superSessionPasscode) return;
+      const chosen = globalGradingModeSelect ? globalGradingModeSelect.value : "show_answers";
+      const meta = GRADING_MODE_META[chosen] || GRADING_MODE_META.show_answers;
+      const apps = getMergedCatalog().filter((a) => Boolean(a.gradingConfigKey));
+      if (!confirm(`Áp dụng chế độ "${meta.label}" cho toàn bộ ${apps.length} trang bài tập?`)) return;
+
+      applyGlobalGradingBtn.disabled = true;
+      const orig = applyGlobalGradingBtn.textContent;
+      applyGlobalGradingBtn.textContent = "Đang áp dụng...";
+      await Promise.all(
+        apps.map((app) => {
+          const nextMap = {};
+          getTestsForGradingApp(app).forEach((t) => {
+            nextMap[t.id] = chosen;
+          });
+          return saveRemoteGradingConfig(app, nextMap, null);
+        })
+      );
+      applyGlobalGradingBtn.disabled = false;
+      applyGlobalGradingBtn.textContent = orig;
+      showToast(`✓ Đã áp dụng "${meta.short}" cho toàn bộ ${apps.length} trang!`);
+    });
+  }
+
+  // ---------- View 3C: Global & Per-Webpage Email Notification Center ----------
   async function saveSingleAppEmailConfig(app, enabled, recipientVal) {
     if (!superUnlocked || !superSessionPasscode) return;
     if (recipientVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientVal)) {

@@ -93,7 +93,7 @@
             📊 Bảng Điểm Tổng Hợp
           </button>
           <button id="navControlsBtn" type="button" class="hub-nav-btn" data-view="controls">
-            🔓 Mở Khóa Đề &amp; 📧 Email
+            🔓 Mở Khóa, Đáp Án &amp; Email
           </button>
           <button id="navReviewBtn" type="button" class="hub-nav-btn" data-view="review">
             🖍️ Sửa Bài &amp; Highlight 5 Màu
@@ -277,6 +277,49 @@
             </div>
           </div>
           <div id="hubUnlockCardsContainer" class="hub-unlock-stack"></div>
+        </div>
+
+        <div id="hubGradingPanel" class="panel-card" style="margin-top: 22px;">
+          <div class="section-block-header">
+            <div>
+              <h2>🎯 Quản Lý Cách Hiển Thị Đúng / Sai &amp; Đáp Án (Từng Trang • Từng Test)</h2>
+              <p class="muted">
+                Tùy chỉnh độc lập cho từng bài Test trên từng Webpage: <strong>Hiện đáp án đúng</strong>, <strong>Chỉ báo Đúng/Sai (Ẩn đáp án)</strong>, hoặc <strong>Chỉ hiện tổng điểm</strong>. Thay đổi đồng bộ ngay sang máy học viên.
+              </p>
+            </div>
+          </div>
+
+          <div class="hub-grading-toolbar">
+            <select id="gradingPartFilter" class="filter-select">
+              <option value="ALL">Tất cả các trang (11 trang)</option>
+              <option value="LISTENING">🎧 Listening (Part 1–4)</option>
+              <option value="READING">📖 Reading (Part 5–7)</option>
+              <option value="part1">Part 1 — Photographs</option>
+              <option value="part2">Part 2 — Question-Response</option>
+              <option value="part3">Part 3 — Conversations</option>
+              <option value="part4">Part 4 — Talks</option>
+              <option value="part5">Part 5 — Incomplete Sentences</option>
+              <option value="part6">Part 6 — Text Completion</option>
+              <option value="part7">Part 7 — Reading Comprehension</option>
+            </select>
+            <input
+              id="gradingSearchInput"
+              type="search"
+              class="search-input"
+              placeholder="Tìm trang theo tên, nguồn ETS/YBM..."
+            />
+            <div class="hub-grading-global-bulk">
+              <label for="globalGradingModeSelect"><strong>Áp dụng tất cả:</strong></label>
+              <select id="globalGradingModeSelect" class="filter-select">
+                <option value="show_answers">👁️ Hiện đáp án đúng</option>
+                <option value="right_wrong_only">✓/✗ Chỉ báo Đúng/Sai (Ẩn đáp án)</option>
+                <option value="score_only">🔢 Chỉ hiện tổng điểm</option>
+              </select>
+              <button id="applyGlobalGradingBtn" type="button" class="btn btn-primary btn-sm">Áp dụng cho tất cả trang</button>
+            </div>
+          </div>
+
+          <div id="hubGradingCardsContainer" class="hub-grading-stack"></div>
         </div>
 
         <div class="panel-card" style="margin-top: 22px;">

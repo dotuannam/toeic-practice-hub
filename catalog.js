@@ -96,6 +96,8 @@ window.TOEIC_CATALOG = [
     "testCount": 5,
     "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
     "configKey": "ets2026_part12_unlocked_tests",
+    "gradingConfigKey": "ets2026_part12_grading_modes",
+    "defaultGradingMode": "show_answers",
     "tests": [
       {
         "id": "test1",
@@ -144,6 +146,8 @@ window.TOEIC_CATALOG = [
     "testCount": 10,
     "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
     "configKey": "ybm2026_part12_unlocked_tests",
+    "gradingConfigKey": "ybm2026_part12_grading_modes",
+    "defaultGradingMode": "show_answers",
     "tests": [
       {
         "id": "test1",
@@ -206,7 +210,7 @@ window.TOEIC_CATALOG = [
       "part3",
       "part4"
     ],
-    "partBadge": "Part 3 & Part 4",
+    "partBadge": "Part 3 & 4",
     "url": "https://dotuannam.github.io/toeic-part3-4-test1/",
     "repoUrl": "https://github.com/dotuannam/toeic-part3-4-test1",
     "dataJsUrl": "https://dotuannam.github.io/toeic-part3-4-test1/data.js",
@@ -217,6 +221,8 @@ window.TOEIC_CATALOG = [
     "testCount": 6,
     "gradingMode": "Hiện đáp án đúng • Nộp riêng Part 3 / Part 4 / Cả Test",
     "configKey": "ets2026_part34_unlocked_tests",
+    "gradingConfigKey": "ets2026_part34_grading_modes",
+    "defaultGradingMode": "show_answers",
     "tests": [
       {
         "id": "test1",
@@ -259,7 +265,7 @@ window.TOEIC_CATALOG = [
       "part3",
       "part4"
     ],
-    "partBadge": "Part 3 & Part 4",
+    "partBadge": "Part 3 & 4",
     "url": "https://dotuannam.github.io/toeic-part3-4-easyedu-no2/",
     "repoUrl": "https://github.com/dotuannam/toeic-part3-4-easyedu-no2",
     "dataJsUrl": "https://dotuannam.github.io/toeic-part3-4-easyedu-no2/data.js",
@@ -270,6 +276,8 @@ window.TOEIC_CATALOG = [
     "testCount": 1,
     "gradingMode": "Hiện đáp án đúng • Nộp riêng Part 3 / Part 4 / Cả Test",
     "configKey": null,
+    "gradingConfigKey": "easyedu_part34_no2_grading_modes",
+    "defaultGradingMode": "show_answers",
     "tests": null
   },
   {
@@ -291,6 +299,8 @@ window.TOEIC_CATALOG = [
     "testCount": 7,
     "gradingMode": "Chỉ hiện Đúng/Sai (Ẩn đáp án đúng)",
     "configKey": "ets2026_part5_unlocked_tests",
+    "gradingConfigKey": "ets2026_part5_grading_modes",
+    "defaultGradingMode": "right_wrong_only",
     "tests": [
       {
         "id": "test1",
@@ -348,6 +358,8 @@ window.TOEIC_CATALOG = [
     "testCount": 1,
     "gradingMode": "Hiện tổng điểm X / 30",
     "configKey": null,
+    "gradingConfigKey": "toeic_part5_hk3_test1_grading_modes",
+    "defaultGradingMode": "score_only",
     "tests": null
   },
   {
@@ -369,6 +381,8 @@ window.TOEIC_CATALOG = [
     "testCount": 10,
     "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
     "configKey": "ybm2026_part5_unlocked_tests",
+    "gradingConfigKey": "ybm2026_part5_grading_modes",
+    "defaultGradingMode": "right_wrong_only",
     "tests": [
       {
         "id": "test1",
@@ -441,6 +455,8 @@ window.TOEIC_CATALOG = [
     "testCount": 5,
     "gradingMode": "Chỉ hiện Đúng/Sai (Ẩn đáp án đúng)",
     "configKey": "ets2026_part6_unlocked_tests",
+    "gradingConfigKey": "ets2026_part6_grading_modes",
+    "defaultGradingMode": "right_wrong_only",
     "tests": [
       {
         "id": "test1",
@@ -488,6 +504,8 @@ window.TOEIC_CATALOG = [
     "testCount": 10,
     "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
     "configKey": "ybm2026_part6_unlocked_tests",
+    "gradingConfigKey": "ybm2026_part6_grading_modes",
+    "defaultGradingMode": "right_wrong_only",
     "tests": [
       {
         "id": "test1",
@@ -560,6 +578,8 @@ window.TOEIC_CATALOG = [
     "testCount": 1,
     "gradingMode": "Hiện đáp án đúng sau nộp",
     "configKey": null,
+    "gradingConfigKey": "toeic_part7_minitest_grading_modes",
+    "defaultGradingMode": "show_answers",
     "tests": null
   },
   {
@@ -581,6 +601,8 @@ window.TOEIC_CATALOG = [
     "testCount": 10,
     "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
     "configKey": "ybm2026_part7_unlocked_tests",
+    "gradingConfigKey": "ybm2026_part7_grading_modes",
+    "defaultGradingMode": "right_wrong_only",
     "tests": [
       {
         "id": "test1",

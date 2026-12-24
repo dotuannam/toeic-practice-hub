@@ -1085,3 +1085,121 @@ body {
   justify-content: flex-end;
   margin-top: 6px;
 }
+
+/* View 3: Per-Page & Per-Test Grading Mode Control Center */
+.hub-grading-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+
+.hub-grading-global-bulk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hub-grading-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hub-grading-box {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.hub-grading-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.hub-grading-top h3 {
+  margin: 4px 0;
+  font-size: 1.02rem;
+}
+
+.hub-grading-page-bulk {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hub-grading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.hub-grading-tile {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hub-grading-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hub-grading-tile-head strong {
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.grading-mode-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.grading-mode-pill.is-show {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.grading-mode-pill.is-rw {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.grading-mode-pill.is-score {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.hub-grading-select {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #0f172a;
+  cursor: pointer;
+}
