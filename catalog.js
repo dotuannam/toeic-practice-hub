@@ -78,14 +78,14 @@ window.TOEIC_PARTS = [
 window.TOEIC_CATALOG = [
   {
     "id": "toeic-part1-2-test1",
-    "title": "TOEIC Listening Part 1 & Part 2 — Mini Test",
-    "subtitle": "6 câu Mô tả tranh Part 1 + 25 câu Hỏi–Đáp Part 2 (Câu 1–31 • Không lộ transcript)",
+    "title": "ETS 2026 Listening Part 1 & Part 2 (Test 1 – Test 5)",
+    "subtitle": "Bộ 5 đề ETS 2026 (Tests 3, 4, 5, 9, 10) • 30 ảnh Part 1 + Part 2 A/B/C • Câu 1–31 • Mở khóa tuần tự",
     "section": "LISTENING",
     "parts": [
       "part1",
       "part2"
     ],
-    "partBadge": "Part 1 & Part 2",
+    "partBadge": "Part 1 & 2",
     "url": "https://dotuannam.github.io/toeic-part1-2-test1/",
     "repoUrl": "https://github.com/dotuannam/toeic-part1-2-test1",
     "dataJsUrl": "https://dotuannam.github.io/toeic-part1-2-test1/data.js",
@@ -93,10 +93,36 @@ window.TOEIC_CATALOG = [
     "sheetGid": 672698567,
     "questionRange": "1–31",
     "questionsPerTest": 31,
-    "testCount": 1,
-    "gradingMode": "Hiện đáp án đúng sau nộp",
-    "configKey": null,
-    "tests": null
+    "testCount": 5,
+    "gradingMode": "Tùy chỉnh thủ công từng Test trong Admin",
+    "configKey": "ets2026_part12_unlocked_tests",
+    "tests": [
+      {
+        "id": "test1",
+        "title": "Test 1",
+        "adminTitle": "Test 1 (ETS 2026 - Test 3)"
+      },
+      {
+        "id": "test2",
+        "title": "Test 2",
+        "adminTitle": "Test 2 (ETS 2026 - Test 4)"
+      },
+      {
+        "id": "test3",
+        "title": "Test 3",
+        "adminTitle": "Test 3 (ETS 2026 - Test 5)"
+      },
+      {
+        "id": "test4",
+        "title": "Test 4",
+        "adminTitle": "Test 4 (ETS 2026 - Test 9)"
+      },
+      {
+        "id": "test5",
+        "title": "Test 5",
+        "adminTitle": "Test 5 (ETS 2026 - Test 10)"
+      }
+    ]
   },
   {
     "id": "ybm2026-part1-2-tests",
