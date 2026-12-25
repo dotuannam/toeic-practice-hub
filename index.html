@@ -92,6 +92,9 @@
           <button id="navScoresBtn" type="button" class="hub-nav-btn" data-view="scores">
             📊 Bảng Điểm Tổng Hợp
           </button>
+          <button id="navAnalyticsBtn" type="button" class="hub-nav-btn" data-view="analytics">
+            📉 Thống Kê Câu Sai Nhiều Nhất
+          </button>
           <button id="navControlsBtn" type="button" class="hub-nav-btn" data-view="controls">
             🔓 Mở Khóa, Đáp Án &amp; Email
           </button>
@@ -256,6 +259,120 @@
                 </tr>
               </thead>
               <tbody id="hubScoresTableBody">
+                <tr>
+                  <td colspan="10" class="empty-cell">Đang tải dữ liệu...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2B: MOST-MISSED QUESTIONS ANALYTICS -->
+      <section id="viewAnalytics" class="hub-view hidden">
+        <div class="panel-card">
+          <div class="section-block-header">
+            <div>
+              <h2>📉 Thống Kê Các Câu Có Tỉ Lệ Sai Nhiều Nhất (Toàn Hệ Thống)</h2>
+              <p class="muted">
+                Tổng hợp tỉ lệ sai từng câu và đáp án bẫy được chọn nhiều nhất trên tất cả các Webpage để giáo viên ưu tiên chữa bài.
+              </p>
+            </div>
+            <div class="header-btn-group">
+              <button id="analyticsRefreshBtn" type="button" class="btn btn-secondary">↻ Làm mới</button>
+              <button id="analyticsCopySummaryBtn" type="button" class="btn btn-outline">📋 Copy câu cần chữa</button>
+              <button id="analyticsExportCsvBtn" type="button" class="btn btn-primary">📥 Xuất CSV thống kê</button>
+            </div>
+          </div>
+
+          <div id="hubAnalyticsUpgradeBanner" class="analytics-upgrade-banner hidden">
+            <div>
+              <strong>⚠ Google Apps Script đang chạy bản cũ (chưa có cột <code>Details</code>):</strong>
+              Hãy cập nhật <strong>Code.gs v4.4</strong> vào Google Sheet gốc để mọi lượt nộp bài mới tự động lưu chi tiết từng câu.
+            </div>
+            <button id="hubCopyGasV44Btn" type="button" class="btn btn-primary btn-sm">📋 Sao chép mã Code.gs v4.4</button>
+          </div>
+
+          <div class="kpi-grid kpi-grid-compact">
+            <div class="kpi-card">
+              <div class="kpi-label">Lượt nộp có chi tiết câu</div>
+              <div id="analyticsStatDetailedSubs" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Số câu đã thống kê</div>
+              <div id="analyticsStatTotalQs" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Câu sai nhiều nhất</div>
+              <div id="analyticsStatHardest" class="kpi-value">—</div>
+              <div id="analyticsStatHardestSub" class="kpi-sub"></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Câu báo động (sai ≥ 50%)</div>
+              <div id="analyticsStatAlertCount" class="kpi-value">0</div>
+            </div>
+          </div>
+
+          <div id="hubAnalyticsAppSummaryStrip" class="analytics-app-summary-strip hidden"></div>
+
+          <div class="analytics-toolbar">
+            <select id="analyticsPartFilter" class="filter-select">
+              <option value="ALL">Tất cả Phần (Part 1 – Part 7)</option>
+              <option value="part1">Part 1 — Photographs</option>
+              <option value="part2">Part 2 — Question-Response</option>
+              <option value="part3">Part 3 — Conversations</option>
+              <option value="part4">Part 4 — Talks</option>
+              <option value="part5">Part 5 — Incomplete Sentences</option>
+              <option value="part6">Part 6 — Text Completion</option>
+              <option value="part7">Part 7 — Reading Comprehension</option>
+            </select>
+
+            <select id="analyticsAppFilter" class="filter-select">
+              <option value="ALL">Tất cả Webpage bài tập</option>
+            </select>
+
+            <select id="analyticsTestFilter" class="filter-select">
+              <option value="ALL">Tất cả Bài Test</option>
+            </select>
+
+            <select id="analyticsMinAttemptsFilter" class="filter-select">
+              <option value="1">Tối thiểu ≥ 1 lượt</option>
+              <option value="2">Tối thiểu ≥ 2 lượt</option>
+              <option value="3">Tối thiểu ≥ 3 lượt</option>
+              <option value="5">Tối thiểu ≥ 5 lượt</option>
+            </select>
+
+            <select id="analyticsLimitFilter" class="filter-select">
+              <option value="top15">Top 15 sai nhiều nhất</option>
+              <option value="top30">Top 30 sai nhiều nhất</option>
+              <option value="alert50">Chỉ câu sai ≥ 50%</option>
+              <option value="all">Tất cả câu</option>
+            </select>
+
+            <select id="analyticsSortFilter" class="filter-select">
+              <option value="rate_desc">Tỉ lệ sai giảm dần</option>
+              <option value="wrong_desc">Số lượt sai giảm dần</option>
+              <option value="q_asc">Thứ tự câu tăng dần</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Phần &amp; Trang bài tập</th>
+                  <th>Bài Test</th>
+                  <th>Câu</th>
+                  <th>Đáp án</th>
+                  <th>Tỉ lệ sai</th>
+                  <th>Sai / Tổng</th>
+                  <th>Hay chọn nhầm (Bẫy)</th>
+                  <th>Phân bố đáp án</th>
+                  <th>Sửa bài</th>
+                </tr>
+              </thead>
+              <tbody id="hubAnalyticsTableBody">
                 <tr>
                   <td colspan="10" class="empty-cell">Đang tải dữ liệu...</td>
                 </tr>
